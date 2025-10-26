@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية سنبلة الدولية للتدريب والتطوير</title>
+    
+    <!-- استيراد الخطوط الاحترافية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@400;700&family=Tajawal:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ---------------------------------------------------- */
+        /* 1. المتغيرات والأساسيات */
+        /* ---------------------------------------------------- */
+        :root {
+            --primary-dark: #0f1020; /* لون أساسي أغمق قليلاً للفخامة */
+            --secondary-dark: #1a1a2e;
+            --secondary-accent: #00FFFF;
+            --tertiary-neon: #39FF14;
+            --gold-neon: #FFD700;
+            --text-light: #e0e0e0;
+            --text-accent: #b0b0b0;
+            --header-height: 85px; /* زيادة ارتفاع الهيدر قليلاً */
+        }
+
+        /* ---------------------------------------------------- */
+        /* 2. الأنماط العامة والتحسينات */
+        /* ---------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.4s ease-out;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            direction: rtl;
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            /* خلفية متدرجة ومتحركة لإضافة عمق وفخامة */
+            background: linear-gradient(-45deg, #0f1020, #1a1a2e, #0f1020, #2e2e4e);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-thumb { background-color: var(--secondary-accent); border-radius: 5px; border: 2px solid var(--primary-dark); }
+        ::-webkit-scrollbar-track { background: var(--primary-dark); }
+        ::selection { background: var(--secondary-accent); color: var(--primary-dark); }
+        p { font-size: 1.1rem; margin-bottom: 20px; color: var(--text-accent); }
+        ul { list-style-position: inside; padding-right: 10px; }
+        li { margin-bottom: 10px; }
+
+        .pre-header-logo-container {
+            padding: 20px 0; text-align: center; background: var(--primary-dark);
+            position: relative; overflow: hidden;
+        }
+        .pre-header-logo {
+            max-height: 120px; width: auto; position: relative; z-index: 2;
+            filter: drop-shadow(0 0 12px var(--secondary-accent));
+            mix-blend-mode: multiply;
+            animation: fadeIn 1.5s ease-out forwards, subtle-float 12s infinite alternate ease-in-out 1.5s;
+        }
+        .pre-header-logo-container::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; z-index: 1;
+            background: linear-gradient(100deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            opacity: 0.5; transition: opacity 0.6s ease; animation: aurora-scan 9s infinite linear;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes subtle-float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+        @keyframes aurora-scan { from { left: -100%; } to { left: 100%; } }
+        .pre-header-logo-container:hover .pre-header-logo {
+            filter: drop-shadow(0 0 25px var(--gold-neon)) drop-shadow(0 0 10px var(--secondary-accent));
+            animation-play-state: paused;
+        }
+        .pre-header-logo-container:hover::before { opacity: 1; }
+
+header {
+            background-color: rgba(15, 16, 32, 0.8); 
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2); min-height: var(--header-height);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        .logo-section { display: flex; align-items: center; }
+        .logo-section img {
+            width: 60px; height: 60px; margin-left: 15px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--secondary-accent); box-shadow: 0 0 15px var(--secondary-accent);
+            animation: pulse-glow 4s infinite alternate ease-in-out;
+            transition: transform 0.3s ease, animation-duration 0.3s ease;
+        }
+        .logo-section img:hover { animation-duration: 1.5s; transform: scale(1.1); }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 5px white; }
+            100% { box-shadow: 0 0 25px rgba(0, 255, 255, 1), 0 0 10px white; }
+        }
+        
+        .logo-section h1 {
+            font-size: 1.5rem; color: white; font-family: 'Tajawal', sans-serif; font-weight: 900;
+            text-shadow: 0 0 6px var(--secondary-accent); letter-spacing: 0.5px; line-height: 1.4; margin: 0;
+        }
+        
+        nav a { color: var(--text-light); text-decoration: none; margin-right: 25px; padding: 5px 10px; transition: all 0.3s; border-bottom: 2px solid transparent; font-weight: 700; font-size: 1.05rem; position: relative; }
+        nav a::before {
+            content: ''; position: absolute; bottom: -2px; right: 0; width: 0; height: 2px;
+            background-color: var(--gold-neon); transition: width 0.4s ease-out;
+        }
+        nav a:hover { color: var(--gold-neon); text-shadow: 0 0 8px var(--gold-neon); }
+        nav a:hover::before { width: 100%; }
+
+        section { padding: 100px 5%; margin: 0 auto; max-width: 1400px; }
+        h2 { font-size: 2.8rem; color: var(--secondary-accent); text-align: center; margin-bottom: 60px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 15px rgba(0, 255, 255, 0.5); }
+        h2::after { content: '◇'; display: block; font-size: 1.8rem; color: var(--tertiary-neon); margin: 15px auto 0; font-weight: bold; transform: rotate(45deg); }
+        
+        h3 { 
+            font-size: 1.9rem; color: var(--text-light); margin-top: 0; margin-bottom: 20px; 
+            border-right: 4px solid var(--tertiary-neon); padding-right: 15px; font-weight: 700;
+            display: flex; align-items: center;
+        }
+        h3::before {
+            content: '›'; margin-left: 10px; color: var(--gold-neon); font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+        h4 { font-size: 1.3rem; color: var(--secondary-accent); margin-top: 25px; margin-bottom: 10px; font-weight: 700; }
+        
+        #home { 
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; 
+            background: linear-gradient(rgba(15, 16, 32, 0.8), rgba(15, 16, 32, 0.8)), url('https://g.top4top.io/p_3586151jv0.jpg') center/cover no-repeat fixed;
+        }
+        #home h1 { font-size: 4rem; color: white; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 20px var(--secondary-accent), 0 0 10px var(--gold-neon); animation: text-flicker 4s linear infinite; }
+        @keyframes text-flicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--gold-neon), 0 0 40px var(--secondary-accent); } 20%, 24%, 55% { text-shadow: none; } }
+
+        .content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; }
+
+.card { 
+            background-color: rgba(26, 26, 46, 0.7); border-radius: 15px; padding: 30px; 
+            box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.2), 0 0 20px rgba(0, 0, 0, 0.5); 
+            border: 1px solid rgba(0, 255, 255, 0.3); backdrop-filter: blur(10px); 
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .card:hover { 
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.5), 0 0 30px rgba(255, 215, 0, 0.7); 
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--gold-neon);
+        }
+        .card img { max-width: 100%; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 0 15px rgba(0,0,0,0.5); object-fit: cover; height: 240px; }
+        .card-content { flex-grow: 1; }
+        .cta-buttons a { display: inline-block; background: linear-gradient(45deg, var(--secondary-accent), #39FF14); color: #121212; text-decoration: none; padding: 15px 30px; margin: 15px 10px; border-radius: 5px; font-weight: 700; transition: all 0.4s; box-shadow: 0 0 15px rgba(0, 255, 255, 0.6); border: none; }
+        .cta-buttons a:hover { background: linear-gradient(45deg, #39FF14, var(--gold-neon)); transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+
+        .leadership-box {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: center;
+            gap: 40px;
+            background-color: transparent;
+            padding: 40px;
+            margin-top: 80px;
+            border: 1px solid var(--secondary-accent);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        .leadership-img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 0 25px var(--gold-neon); }
+        .leadership-content h3 { border: none; padding: 0; color: var(--gold-neon); font-size: 1.5rem; }
+        .leadership-content h3::before { content: none; }
+        .leadership-content .name { font-size: 2rem; color: #fff; font-weight: 700; font-family: 'Tajawal', sans-serif; }
+        .leadership-content .quote { font-style: italic; color: var(--text-light); }
+        
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 40px; align-items: start; }
+        footer { background-color: #0d1a2d; color: var(--text-accent); padding: 50px 5%; font-size: 0.95rem; border-top: 2px solid var(--secondary-accent); }
+        footer a { color: var(--secondary-accent); transition: color 0.3s; text-decoration: none; }
+        footer a:hover { color: var(--gold-neon); text-shadow: 0 0 5px var(--gold-neon); }
+
+        .copyright { text-align: center; margin-top: 40px; padding: 30px 20px; border-top: 1px solid var(--tertiary-neon); border-bottom: 1px solid var(--tertiary-neon); background-color: rgba(0, 0, 0, 0.4); color: var(--text-light); font-size: 1.05rem; font-weight: 700; text-shadow: 0 0 8px var(--secondary-accent); box-shadow: 0 0 20px rgba(0, 255, 255, 0.1); }
+        .copyright-symbol { color: var(--tertiary-neon); font-size: 1.5rem; margin-left: 10px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px var(--tertiary-neon); }
+        .gallery-image { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; border: 2px solid var(--secondary-accent); box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); }
+        .location-map { width: 100%; height: 250px; border-radius: 10px; border: 2px solid var(--secondary-accent); box-shadow: 0 0 15px rgba(0, 255, 255, 0.3); margin-top: 20px; filter: invert(90%) hue-rotate(180deg); }
+
+        .developer-section { background: linear-gradient(135deg, rgba(18, 18, 30, 0.9), rgba(0, 0, 0, 0.95)); padding: 35px; border-radius: 15px; border: 2px solid var(--gold-neon); box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 25px rgba(57, 255, 20, 0.8), inset 0 0 15px rgba(255, 215, 0, 0.2); text-align: center; position: relative; overflow: hidden; }
+
+.developer-section h4 { color: var(--secondary-accent); font-size: 1.6rem; text-shadow: 0 0 10px var(--secondary-accent); border-bottom: 3px solid var(--gold-neon); padding-bottom: 15px; margin-bottom: 20px; font-family: 'Orbitron', sans-serif; font-weight: 700; }
+        .developer-section p { font-family: 'Cairo', sans-serif; font-size: 1rem; color: var(--text-light); line-height: 1.6; margin-bottom: 10px; }
+        .developer-title { color: var(--text-accent); font-size: 0.9rem; display: block; margin-bottom: 10px; }
+        .developer-name { font-size: 1.8rem; color: var(--gold-neon); font-weight: 900; margin: 5px 0 20px; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 12px var(--gold-neon), 0 0 25px rgba(255, 215, 0, 0.7); display: block; letter-spacing: 2px; }
+        .digital-seal { border: 1px dashed rgba(57, 255, 20, 0.4); padding: 8px 12px; margin: 20px auto; color: var(--tertiary-neon); font-family: 'Courier New', Courier, monospace; letter-spacing: 2px; font-size: 0.9rem; max-width: fit-content; border-radius: 5px; }
+        .developer-section a { color: var(--tertiary-neon); text-shadow: 0 0 8px var(--tertiary-neon); font-weight: 700; }
+
+        .registration-form { max-width: 700px; margin: 40px auto 0; padding: 40px; background-color: rgba(13, 26, 45, 0.8); border: 1px solid var(--secondary-accent); border-radius: 15px; box-shadow: 0 0 25px rgba(0, 255, 255, 0.2); }
+        .form-group { margin-bottom: 25px; text-align: right; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text-light); }
+        .form-group input { width: 100%; padding: 15px; border-radius: 5px; border: 1px solid var(--secondary-accent); background-color: var(--primary-dark); color: var(--text-light); font-size: 1rem; }
+        .form-group input:focus { outline: none; box-shadow: 0 0 15px var(--secondary-accent); border-color: var(--gold-neon); }
+        .submit-btn { display: block; width: 100%; cursor: pointer; background: linear-gradient(45deg, var(--secondary-accent), var(--tertiary-neon)); color: #121212; text-decoration: none; padding: 18px 30px; border-radius: 5px; font-weight: 900; font-size: 1.2rem; transition: all 0.4s; box-shadow: 0 0 15px rgba(0, 255, 255, 0.6); border: none; font-family: 'Cairo', sans-serif; }
+        .submit-btn:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(57, 255, 20, 0.8); }
+
+        .animate-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        .card:nth-of-type(2) { transition-delay: 0.2s; }
+        .card:nth-of-type(3) { transition-delay: 0.4s; }
+
+        @media (max-width: 992px) {
+            header { flex-direction: column; height: auto; padding: 20px 5%; }
+            .logo-section h1 { font-size: 1.3rem; text-align: center; }
+            nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center;}
+            nav a { margin: 5px 10px; font-size: 1rem; }
+            #home h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .leadership-box { grid-template-columns: 1fr; text-align: center; }
+            .leadership-img { max-width: 250px; margin: 0 auto 30px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .developer-section { order: -1; margin-top: 30px; }
+            .developer-section h4 { font-size: 1.4rem; }
+            .developer-section .developer-name { font-size: 1.5rem; }
+            .pre-header-logo { max-height: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ======== الشعار العلوي ======== -->
+<div class="pre-header-logo-container">
+    <img src="https://h.top4top.io/p_3585dl2959.jpg" alt="شعار أكاديمية سنبلة الدولي الطولي" class="pre-header-logo">
+</div>
+
+<!-- 1. رأس الموقع (Header) -->
+<header>
+    <div class="logo-section animate-on-scroll">
+        <img src="https://h.top4top.io/p_35854613s8.jpg" alt="شعار أكاديمية سنبلة الدولي المتحرك">
+        <div>
+            <h1>أكاديمية سنبلة الدولية للتدريب والتطوير</h1>
+        </div>
+    </div>
+    <nav class="animate-on-scroll" style="transition-delay: 0.2s;">
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عن الأكاديمية</a>
+        <a href="#programs">البرامج</a>
+        <a href="#departments">الأقسام</a>
+        <a href="#tot">إعداد المدربين</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#register">التسجيل</a>
+        <a href="#footer">اتصل بنا</a>
+    </nav>
+</header>
+
+<!-- 2. الصفحة الرئيسية (Homepage) -->
+<section id="home">
+    <h1 class="animate-on-scroll">التدريب والتنمية لخدمة المجتمع</h1>
+    <p style="max-width: 800px; color: var(--text-light);" class="animate-on-scroll" style="transition-delay: 0.2s;">أكاديمية سنبلة الدولية هي مؤسسة تعليمية وتدريبية رائدة تسعى لبناء الإنسان وتنمية قدراته المعرفية والمهارية في مختلف المجالات. نؤمن أن الاستثمار الحقيقي يبدأ بالإنسان، وأن تمكين الفرد بالمهارات المناسبة يمكّنه من تحقيق النجاح الاقتصادي والاجتماعي.</p>
+    <div class="cta-buttons animate-on-scroll" style="transition-delay: 0.4s;">
+        <a href="#programs">استكشف برامجنا</a>
+        <a href="#register">انضم إلينا الآن</a>
+    </div>
+</section>
+
+<!-- 3. من نحن (About Us) -->
+<section id="about">
+    <h2 class="animate-on-scroll">الرؤية، الرسالة، والقيم</h2>
+    <div class="content-grid">
+        <div class="card animate-on-scroll">
+             <img src="https://a.top4top.io/p_3585043il1.jpg" alt="رسالة الأكاديمية">
+            <div class="card-content">
+                <h3>الرسالة</h3>
+                <p>تلتزم الأكاديمية بتقديم برامج تدريبية مبتكرة وشاملة تجمع بين المعرفة النظرية والتطبيق العملي، مع توفير بيئة داعمة للتمكين والابتكار.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+             <img src="https://d.top4top.io/p_3585wyrm74.jpg" alt="رؤية الأكاديمية">
+            <div class="card-content">
+                <h3>الرؤية</h3>
+                <p>نسعى لأن نكون منارة تعليمية وتدريبية رائدة على المستويين الإقليمي والدولي، تخرّج قادة وممارسين مبدعين يمتلكون مهارات القرن الحادي والعشرين.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+            <img src="https://l.top4top.io/p_3585qcqyi0.jpg" alt="قيم أكاديمية سنبلة">
+            <div class="card-content">
+                <h3>القيم الأساسية</h3>
+                 <ul>
+                    <li><strong>التميز والجودة</strong></li>
+                    <li><strong>الابتكار والتجديد</strong></li>
+                    <li><strong>التمكين والمساواة</strong></li>
+                    <li><strong>الاستدامة والمسؤولية</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="leadership-box animate-on-scroll">
+        <img src="https://b.top4top.io/p_3586ev3217.jpg" alt="الدكتور خالد البازي الحسيني" class="leadership-img">
+        <div class="leadership-content">
+            <h3>مسؤول أكاديمية سنبلة الدولية</h3>
+            <p class="name">سفير السلام الدولي الدكتور خالد البازي الحسيني</p>
+            <p class="quote">"نؤمن في أكاديمية سنبلة بأن العنصر البشري هو المحرك الأقوى للتقدم. لذا، التزامنا يتركز في تزويدكم بأدوات القيادة الحقيقية التي تتيح لكم صناعة غد أفضل."</p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. برامجنا التدريبية (Our Programs) -->
+<section id="programs" style="background-color: #0d1a2d;">
+    <h2 class="animate-on-scroll">البرامج التدريبية الشاملة</h2>
+    <div class="content-grid">
+        <div class="card animate-on-scroll">
+            <img src="https://a.top4top.io/p_3586icinh6.jpg" alt="دورة الموارد البشرية">
+            <div class="card-content">
+
+<h3>دورات الموارد البشرية (HR)</h3>
+                <p>تمكين المشاركين من إدارة وتنمية الموارد البشرية بفعالية، بما يعزز الأداء المؤسسي والشخصي عبر تزويدهم بمهارات القيادة والتخطيط الاستراتيجي.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+            <img src="https://h.top4top.io/p_35867k1ea1.jpg" alt="دورة فن الأتيكيت والبروتوكول">
+            <div class="card-content">
+                <h3>برامج فن الأتيكيت والبروتوكول</h3>
+                <p>تمكين المشاركين من إتقان فن التواصل الاجتماعي والمهني، وتعزيز مهارات التعامل الراقي والاحترافي لتحسين الثقة بالنفس وإدارة العلاقات.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. الأقسام المتخصصة (Departments) -->
+<section id="departments">
+    <h2 class="animate-on-scroll">أقسام الأكاديمية المتخصصة</h2>
+    <div class="content-grid">
+        <div class="card animate-on-scroll">
+            <img src="https://a.top4top.io/p_3586mz3l30.jpg" alt="قسم المرأة">
+            <div class="card-content">
+                <h3>قسم المرأة</h3>
+                <p>يهدف لتعزيز مكانة المرأة في المجتمع عبر برامج متكاملة لتطوير مهاراتها القيادية والمهنية، لتكون عنصراً فاعلاً في التنمية.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+            <img src="https://d.top4top.io/p_35866dktr9.jpg" alt="قسم الفنون والرياضة">
+            <div class="card-content">
+                <h3>قسم الفنون والرياضة</h3>
+                <p>يركز على تنمية الإبداع الفني واللياقة البدنية، لما لهما من أثر كبير في تحقيق التوازن النفسي والعقلي والجسدي.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+            <img src="https://k.top4top.io/p_3586zyddr4.jpg" alt="قسم الصحة والزراعة">
+            <div class="card-content">
+                <h3>قسم الصحة والزراعة</h3>
+                <p>يهدف لتعزيز المعرفة الصحية والوعي الزراعي لدى الأفراد، لتحقيق نمط حياة صحي ومستدام للمجتمع.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. TOT وإعداد المدربين (TOT & Certification) -->
+<section id="tot" style="background-color: #0d1a2d;">
+    <h2 class="animate-on-scroll">دورة إعداد المدربين (TOT)</h2>
+    <p class="animate-on-scroll" style="text-align:center; max-width: 900px; margin: -30px auto 50px; color: var(--text-light);">نهدف لإعداد مدربين محترفين قادرين على تقديم التدريب بأسلوب فعّال، مبتكر، وتفاعلي، مع القدرة على نقل المعرفة وبناء قدرات المشاركين العملية.</p>
+    <div class="content-grid">
+        <div class="card animate-on-scroll">
+            <img src="https://l.top4top.io/p_3586c6rs45.jpg" alt="ورشة عمل تدريب المدربين">
+            <div class="card-content">
+                <h3>المحاضرات وورش العمل</h3>
+                <p>تشمل الدورة محاضرات نظرية حول أساليب التعلم الحديثة، بالإضافة إلى ورش عمل تطبيقية لمحاكاة جلسات تدريبية واقعية.</p>
+            </div>
+        </div>
+        <div class="card animate-on-scroll">
+            <img src="https://j.top4top.io/p_3586pt4xs3.jpg" alt="الأنشطة التفاعلية والتقييم">
+            <div class="card-content">
+                <h3>الأنشطة والشهادات</h3>
+                <p>نعتمد على أنشطة تفاعلية وألعاب تعليمية، وكرنفال TOT السنوي. في النهاية، يحصل المتدرب على شهادة معتمدة دوليًا.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. معرض الصور (Gallery) -->
+<section id="gallery" style="background-color: #0d1a2d;">
+    <h2 class="animate-on-scroll">من فعالياتنا وورش العمل</h2>
+    <div class="content-grid">
+        <div class="card animate-on-scroll"><img src="https://f.top4top.io/p_35856cjh86.jpg" alt="صورة من فعاليات أكاديمية سنبلة 1" class="gallery-image"></div>
+        <div class="card animate-on-scroll"><img src="https://g.top4top.io/p_3585a98ke7.jpg" alt="صورة من فعاليات أكاديمية سنبلة 2" class="gallery-image"></div>
+        <div class="card animate-on-scroll"><img src="https://i.top4top.io/p_3586uqlfo2.jpg" alt="صورة من فعاليات أكاديمية سنبلة 3" class="gallery-image"></div>
+    </div>
+</section>
+
+<!-- 8. التسجيل والالتحاق (Registration) -->
+<section id="register">
+    <h2 class="animate-on-scroll">التسجيل والالتحاق بالأكاديمية</h2>
+    <p class="animate-on-scroll" style="text-align:center; max-width: 900px; margin: -30px auto 40px; color: var(--text-light);">نرحب بك للانضمام إلى مجتمعنا من القادة والمبتكرين. يرجى تعبئة النموذج أدناه، وسيقوم فريقنا بالتواصل معك في أقرب وقت ممكن.</p>
+    
+    <form id="registrationForm" class="registration-form animate-on-scroll">
+        <div class="form-group">
+            <label for="fullName">الاسم الثلاثي</label>
+            <input type="text" id="fullName" name="الاسم الكامل" placeholder="أدخل اسمك الكامل هنا" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">رقم الهاتف (مع رمز الدولة)</label>
+            <input type="tel" id="phone" name="رقم الهاتف" placeholder="مثال: 9647712345678+" required>
+        </div>
+        <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="البريد الإلكتروني" placeholder="example@domain.com" required>
+        </div>
+        <div class="form-group">
+            <label for="specialization">التخصص أو مجال الاهتمام</label>
+            <input type="text" id="specialization" name="التخصص" placeholder="مثال: إدارة أعمال، تصميم جرافيك" required>
+        </div>
+        <div class="form-group">
+            <label for="country">الدولة</label>
+            <input type="text" id="country" name="الدولة" placeholder="أدخل اسم دولتك" required>
+        </div>
+        <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
+    </form>
+</section>
+
+<!-- 9. تذييل الموقع (Footer) -->
+<footer id="footer">
+    <div class="footer-grid">
+        <div>
+            <h4>وحدة الاتصال الفوري</h4>
+            <p><strong>العنوان:</strong> العراق، أربيل</p>
+            <p><strong>الهاتف:</strong> <a href="tel:+9647712107222">+9647712107222</a></p>
+            <p><strong>البريد الإلكتروني:</strong> <a href="mailto:Khaldalbazy866@gmail.com">Khaldalbazy866@gmail.com</a></p>
+            <p style="margin-top: 15px; color: #39FF14; font-weight: 700;">مسؤول الأكاديمية: د. خالد البازي الحسيني</p>
+            <!-- الخريطة المدمجة لموقع أربيل، العراق -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d206234.7000100424!2d43.89965827725838!3d36.1911632733333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40072313e223d789%3A0xde1a7428812629fa!2sErbil%2C%2sErbil%20Governorate%2C%20Iraq!5e0!3m2!1sen!2sus!4v1675000000000!5m2!1sen!2sus" 
+                class="location-map" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div>
+            <h4>مستودع المعلومات</h4>
+            <a href="#about">الرؤية والقيادة</a><br>
+            <a href="#programs">البرامج التدريبية</a><br>
+            <a href="#departments">الأقسام التخصصية</a><br>
+            <a href="#tot">نظام إعداد المدربين</a><br>
+            <a href="#">الشراكات والاعتمادات</a>
+        </div>
+        <div class="developer-section">
+            <h4>بصمة المهندس المعماري الرقمي</h4>
+            <p>تم تصميم وهندسة هذا النظام البيئي الرقمي لعام 2025 لتقديم أداء فائق وتجربة مستخدم استثنائية.</p>
+            <span class="developer-title">المهندس المعماري الرئيسي ومُنظم النظم:</span>
+            <span class="developer-name">علي الجبوري</span>
+            <div class="digital-seal">الختم الرقمي: AJ-SIA-2025-v1.0</div>
+            <p style="color: var(--text-accent); margin-top: 20px;">للاستفسارات المتعلقة بهندسة النظام:</p>
+            <a href="https://wa.me/9647828307442" target="_blank">تواصل عبر WhatsApp</a>
+        </div>
+    </div>
+    <div class="copyright">
+        <span class="copyright-symbol">©</span> جميع الحقوق الفكرية والتطويرية محفوظة رسمياً لأكاديمية سنبلة الدولية للتدريب والتطوير لعام 2025.
+    </div>
+
+    <!-- --- قسم الباركود المضاف --- -->
+    <div style="text-align: center; margin-top: 30px; padding-bottom: 20px;">
+        <img src="https://b.top4top.io/p_3586g3wk81.jpg" alt="باركود أكاديمية سنبلة الدولية" style="max-width: 160px; border-radius: 10px; border: 3px solid var(--secondary-accent); box-shadow: 0 0 15px var(--secondary-accent);">
+    </div>
+</footer>
+
+<!-- كود JavaScript -->
+<script>
+    // --- كود تفعيل الحركات عند التمرير ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        elementsToAnimate.forEach(element => {
+            observer.observe(element);
+        });
+
+        // --- كود إرسال النموذج إلى واتساب والبريد الإلكتروني ---
+        const registrationForm = document.getElementById('registrationForm');
+        if (registrationForm) {
+            registrationForm.addEventListener('submit', function(event) {
+                // منع الإرسال التلقائي للنموذج
+                event.preventDefault();
+
+                // قراءة البيانات من الحقول
+                const fullName = document.getElementById('fullName').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const specialization = document.getElementById('specialization').value;
+                const country = document.getElementById('country').value;
+
+                // --- 1. تجهيز رسالة الواتساب ---
+                const whatsappNumber = "9647712107222";
+                const whatsappMessage = 
+`طلب تسجيل جديد من الموقع:
+------------------------------------
+الاسم الكامل: ${fullName}
+رقم الهاتف: ${phone}
+البريد الإلكتروني: ${email}
+التخصص: ${specialization}
+الدولة: ${country}
+------------------------------------
+`;
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(whatsappMessage)}`;
+
+                // --- 2. تجهيز رسالة البريد الإلكتروني ---
+                const mailToEmail = "Khaldalbazy866@gmail.com";
+                const mailSubject = `طلب تسجيل جديد من: ${fullName}`;
+                const mailBody = 
+`مرحباً،
+
+تم استلام طلب تسجيل جديد عبر موقع أكاديمية سنبلة الدولية.
+
+تفاصيل الطلب:
+- الاسم الكامل: ${fullName}
+- رقم الهاتف: ${phone}
+- البريد الإلكتروني: ${email}
+- التخصص / مجال الاهتمام: ${specialization}
+- الدولة: ${country}
+
+يرجى التواصل مع مقدم الطلب في أقرب وقت.
+
+مع تحيات نظام الموقع الإلكتروني.
+`;
+                const mailtoUrl = `mailto:${mailToEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+                
+                // --- 3. تنفيذ الإجراءات ---
+                // فتح رابط واتساب في نافذة جديدة
+                window.open(whatsappUrl, '_blank');
+                
+                // فتح برنامج البريد الإلكتروني
+                window.location.href = mailtoUrl;
+            });
+        }
+    });
+</script>
+</body>
+</html>
